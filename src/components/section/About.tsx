@@ -11,8 +11,7 @@ const About = () => {
   const themeColors = useThemeColors();
 
   // Positioning: one headline instead of a carousel of job titles.
-  const headlineLead = 'I build sensitive technology people can trust,';
-  const headlineTail = "shaped by every industry I've worked in.";
+  const headline = 'I build sensitive technology people can trust.';
   const subline =
     "Product-oriented engineer across AI, security and spatial computing. I've protected health data, turned Biosphere 2 into a digital twin, taught teams from diverse backgrounds who'd inherit my work, and pitched it to a former Fortune 500 CEO.";
 
@@ -54,10 +53,7 @@ const About = () => {
                 className="hero-headline mt-4 max-w-2xl text-2xl md:text-3xl lg:text-4xl font-bold leading-tight"
                 style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.dark[800] }}
               >
-                {headlineLead}{' '}
-                <span style={{ color: isDarkMode ? themeColors.colors.pink[300] : themeColors.colors.pink[500] }}>
-                  {headlineTail}
-                </span>
+                {headline}
               </h1>
               <p
                 className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed"

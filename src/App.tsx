@@ -19,7 +19,10 @@ const ZeroTrustInfrastructure = lazy(() => import('./pages/projects/ZeroTrustInf
 const Contact = lazy(() => import('./pages/Contact'))
 
 // Lazy load below-the-fold components for better initial load
+const HowIWork = lazy(() => import('./components/section/HowIWork'))
 const Projects = lazy(() => import('./components/section/Projects'))
+const StepInside = lazy(() => import('./components/section/StepInside'))
+const TeachingVoice = lazy(() => import('./components/section/TeachingVoice'))
 const Experience = lazy(() => import('./components/section/Experience'))
 const Skills = lazy(() => import('./components/section/Skills'))
 const Certifications = lazy(() => import('./components/section/Certifications'))
@@ -32,11 +35,20 @@ function HomePage() {
   return (
     <>
       <About />
+      <Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
+        <HowIWork />
+      </Suspense>
       <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading...</div>}>
         <Projects />
       </Suspense>
       <Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
+        <StepInside />
+      </Suspense>
+      <Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
         <Experience />
+      </Suspense>
+      <Suspense fallback={<div className="h-64 flex items-center justify-center">Loading...</div>}>
+        <TeachingVoice />
       </Suspense>
       {/* Divider with gradient transitions */}
       <div className="w-full py-8 relative" style={{

@@ -9,9 +9,10 @@ const Experience = () => {
   const experiences = [
     {
       title: "Network Security Engineer & AI Engineer",
-      company: "Aeonic AI",
+      company: "Aeonic AI · Independent contract",
       location: "Remote",
       period: "January 2026 - Present",
+      summary: "Kept a health-data platform's patient records and AI systems safe from outside access and prompt injection.",
       description: [
         "Eliminated unauthorized access risk to PHI data by architecting zero-trust three-tier VLAN network with air-gapped LUKS-encrypted vault via OPNsense and MikroTik",
         "Built internal PKI from scratch by establishing Certificate Authority on Ubuntu to sign and deploy SSL/TLS certificates for secure application hosting",
@@ -21,9 +22,10 @@ const Experience = () => {
     },
     {
       title: "Lead XR Developer",
-      company: "Aeonic AI",
+      company: "Aeonic AI · Independent contract",
       location: "Remote",
       period: "January 2026 - Present",
+      summary: "Led the XR work that took the Biosphere 2 digital twin from research project to a commercial proposal.",
       description: [
         "Delivered state-wide media coverage by spearheading pioneer XR implementation of Biosphere 2 using Unreal Engine 5 real-time spatial rendering",
         "Achieved 88-130 fps performance on massive point cloud datasets by optimizing E57 geospatial data through Octree-based budgeting and clipping volumes",
@@ -36,6 +38,7 @@ const Experience = () => {
       company: "UArizona ICDI — AI Core",
       location: "Tucson, AZ",
       period: "June 2025 - December 2025",
+      summary: "Ran every XR project at AI Core, aligning engineers, researchers and academic partners on one plan.",
       description: [
         "Directed all XR project lifecycles at AI Core by coordinating cross-functional requirements between engineering, research, and academic stakeholders",
         "Established technical foundation for Biosphere 3 by initiating Biosphere 2 Digital Twin scope, architecture, and pipeline development",
@@ -48,6 +51,7 @@ const Experience = () => {
       company: "UArizona ICDI — AI Core",
       location: "Tucson, AZ",
       period: "October 2024 - June 2025",
+      summary: "Taught and built at once: trained students, faculty and grad students while delivering a client lab for the College of Human Ecology.",
       description: [
         "Upskilled 15+ students and faculty in production GenAI workflows by designing AI & XR curriculum covering LLM integration and 3D scanning from scratch",
         "Enabled independent feature ownership by leading weekly knowledge-transfer sessions training 3 graduate students in XR, RAG pipelines, and rapid prototyping",
@@ -60,6 +64,7 @@ const Experience = () => {
       company: "UArizona AI Core / ICDI",
       location: "Tucson, AZ",
       period: "May 2024 - September 2024",
+      summary: "Shipped digital twin environments used by 50+ collaborators and presented the results at the Westmont College Impact Conference.",
       description: [
         "Shipped 4 production digital twin environments to 50+ collaborators by integrating generative AI, photogrammetry, and LiDAR in agile cycles",
         "Delivered custom AI solutions across research contexts by implementing GPTs and agent architectures via OpenAI API with prompt engineering",
@@ -71,6 +76,7 @@ const Experience = () => {
       company: "En la Nube",
       location: "Independent / Bilingual",
       period: "2024 - Present",
+      summary: "Explaining AI and security to the communities they affect most, in Spanish and English.",
       description: [
         "Bridged technical literacy gaps for underserved audiences by producing bilingual AI/cybersecurity podcast using AI dubbing for simultaneous Spanish-English delivery",
         "Focused content on direct societal impact of emerging technology on Hispanic and border region communities"
@@ -130,6 +136,7 @@ const Experience = () => {
                 </div>
               </CardHeader>
               <CardContent className="pt-2">
+                <p className="mb-2 font-semibold" style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.dark[800] }}>{exp.summary}</p>
                 <ul className="space-y-1">
                   {exp.description.map((item, i) => (
                     <li key={i} className="flex items-start">

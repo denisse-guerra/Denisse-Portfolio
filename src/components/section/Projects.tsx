@@ -233,45 +233,51 @@ const Projects = () => {
     };
   }, [draggedStar]);
 
-  // project data - these are the main cards
+  // project data, ordered so healthtech and federal-relevant work leads; lens = the strength each one proves
   const projects = [
     {
-      title: "Biosphere 2 Digital Twin",
-      description: "Pioneer XR implementation transforming the renowned Biosphere 2 research facility into an immersive spatial environment. Optimized massive LiDAR point clouds for real-time rendering and integrated NVIDIA Isaac Sim for humanoid robot training.",
-      technologies: ["Unreal Engine 5", "Point Cloud", "CloudCompare", "Octree", "Isaac Sim", "NVIDIA Omniverse"],
-      icon: BiosphereDigitalTwin,
-      detailsUrl: "/projects/biosphere-digital-twin"
-    },
-    {
       title: "PHI Ingestion Agent",
-      description: "AI security pipeline protecting sensitive health data from prompt injection attacks using defense-in-depth principles. Combines YARA pattern matching with local Gemma 4B language model for threat detection, mapped to MITRE ATLAS frameworks.",
+      lens: "Earned perspective",
+      description: "Patients trust that their health data stays private. This pipeline keeps it that way when AI is in the loop, catching prompt injection with YARA rules and a local Gemma 4B model mapped to MITRE ATLAS, so sensitive data never goes to an outside AI service.",
       technologies: ["Python", "Gemma 4B", "llama.cpp", "YARA", "MITRE ATLAS", "Streamlit", "systemd", "Pytest"],
       icon: PHIIngestionAgent,
       detailsUrl: "/projects/phi-ingestion-agent"
     },
     {
       title: "Zero-Trust Infrastructure",
-      description: "Complete network transformation to three-tiered VLAN architecture separating DMZ, air-gapped PHI vault, and dashboard access. Designed 'Private Hallway' virtual bridge isolating AI inference traffic within hypervisor memory.",
+      lens: "Earned perspective",
+      description: "A network rebuilt so a single compromised device can't reach patient records. Three VLAN tiers separate the DMZ, an air-gapped encrypted PHI vault and dashboard access, and a 'Private Hallway' bridge keeps AI inference traffic inside the hypervisor.",
       technologies: ["Proxmox VE", "OPNsense", "MikroTik", "VLAN", "LUKS Encryption", "Network Security"],
       icon: ZeroTrustInfrastructure,
       detailsUrl: "/projects/zero-trust-infrastructure"
     },
     {
+      title: "Lundgren Retail XR Lab",
+      lens: "Collaboration across formats",
+      description: "Consumer sciences researchers needed a store they could rearrange at will. As primary technical liaison, I turned their research goals into a VR lab, ran sprints on the academic calendar, and presented it live to former Macy's CEO Terry Lundgren.",
+      technologies: ["Unreal Engine 5", "XR Development", "Digital Twin", "Project Management", "Client Relations"],
+      icon: LundgrenRetailXR,
+      detailsUrl: "/projects/lundgren-retail-xr"
+    },
+    {
+      title: "Biosphere 2 Digital Twin",
+      lens: "Creative thinking",
+      description: "A pioneer XR twin of the Biosphere 2 research facility that earned statewide media coverage. I brought massive LiDAR point clouds to 88-130 fps in real time, then reused the terrain to train a humanoid robot in NVIDIA Isaac Sim.",
+      technologies: ["Unreal Engine 5", "Point Cloud", "CloudCompare", "Octree", "Isaac Sim", "NVIDIA Omniverse"],
+      icon: BiosphereDigitalTwin,
+      detailsUrl: "/projects/biosphere-digital-twin"
+    },
+    {
       title: "Avant Secure Dashboard",
+      lens: "Earned perspective",
       description: "HIPAA-compliant web application with custom PKI infrastructure built from scratch. Established internal Certificate Authority and engineered hardened ingestion pipeline with SGID enforcement to prevent privilege escalation.",
       technologies: ["ASP.NET", "Apache2", "Ubuntu", "PKI/SSL", "PostgreSQL", "RAG", "Linux Security"],
       icon: AvantSecureDashboard,
       detailsUrl: "/projects/avant-secure-dashboard"
     },
     {
-      title: "Lundgren Retail XR Lab",
-      description: "Full VR digital twin of the Lundgren Consumer Sciences Lab for the University of Arizona. Led technical roadmap and client management, presenting live demonstrations to former Macy's CEO Terry Lundgren.",
-      technologies: ["Unreal Engine 5", "XR Development", "Digital Twin", "Project Management", "Client Relations"],
-      icon: LundgrenRetailXR,
-      detailsUrl: "/projects/lundgren-retail-xr"
-    },
-    {
       title: "Cyber Defense XR Training",
+      lens: "Creative thinking",
       description: "Immersive cybersecurity training environment combining digital twin scenarios with real-time AI guidance. Teaches defensive strategies mapped to MITRE ATT&CK framework through hands-on spatial computing.",
       technologies: ["Unreal Engine 5", "C++", "Python", "LiDAR", "AI/ML", "MITRE ATT&CK"],
       icon: CyberDefenseXR,
@@ -435,7 +441,7 @@ const Projects = () => {
       <TooltipProvider delayDuration={200}>
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex items-center justify-center gap-1 mb-4">
-            <h2 className="text-4xl font-bold" style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.pink[500] }}>Projects</h2>
+            <h2 className="text-4xl font-bold" style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.pink[500] }}>Selected work</h2>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button 
@@ -458,7 +464,7 @@ const Projects = () => {
             </Tooltip>
           </div>
           <p className="text-center mb-12 text-lg text-gray-600 dark:text-gray-300">
-            Here are some of the projects I've worked on recently
+            Real problems, the people who had them, and what I built with them.
           </p>
 
           {/* grid layout for project cards */}
@@ -487,6 +493,9 @@ const Projects = () => {
                       />
                     )}
                     <div className="flex-1">
+                      <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: isDarkMode ? themeColors.colors.pink[300] : themeColors.colors.pink[600] }}>
+                        {project.lens}
+                      </p>
                       <CardTitle className="text-xl dark:text-gray-100 transition-colors group-hover:!text-pink-500 dark:group-hover:!text-pink-400">
                         {project.title}
                       </CardTitle>

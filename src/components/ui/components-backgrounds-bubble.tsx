@@ -221,6 +221,6 @@ function BubbleBackground({
   );
 }
 
-export { BubbleBackground, DARK_MIAMI_BUBBLES, type BubbleBackgroundProps, type BubbleColors };
+export { BubbleBackground, type BubbleBackgroundProps, type BubbleColors };
 
 export default BubbleBackground;

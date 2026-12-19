@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { socialLinks } from '../config/socialLinks';
 
-// Messages go through Formspree when VITE_FORMSPREE_ID is set; until then the button opens the visitor's mail app.
-const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+// Messages go through Formspree (form xljnwvea, delivers to Denisse's inbox). VITE_FORMSPREE_ID can override it.
+const FORMSPREE_ID = (import.meta.env.VITE_FORMSPREE_ID as string | undefined) || 'xljnwvea';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 

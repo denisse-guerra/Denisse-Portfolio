@@ -1,116 +1,104 @@
-import React from 'react';
-import { Mail, Github, Linkedin } from 'lucide-react';
-import { useDarkMode } from '../contexts/DarkModeContext';
-import { useThemeColors } from '../hooks/useThemeColors';
-import Aurora from '../components/ui/aurora';
-import BackButton from '../components/BackButton';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { socialLinks } from '../config/socialLinks';
 
-const Contact = () => {
-  const { isDarkMode } = useDarkMode();
-  const themeColors = useThemeColors();
+// Messages go through Formspree when VITE_FORMSPREE_ID is set; until then the button opens the visitor's mail app.
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
 
-  // Scroll to top when component mounts
-  React.useEffect(() => {
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const Contact = () => {
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    if (open) nameRef.current?.focus();
+  }, [open]);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus('sending');
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(e.currentTarget),
+      });
+      setStatus(res.ok ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    }
+  };
+
   return (
-    <main aria-label="Contact page" className="min-h-screen py-20 transition-colors duration-300 relative overflow-hidden" style={{ backgroundColor: themeColors.background.primary }}>
-      {/* Aurora Background */}
-      <div className="fixed inset-0 z-0" style={{ opacity: isDarkMode ? 1 : 0.3 }}>
-        <Aurora
-          colorStops={isDarkMode ? [themeColors.primary, themeColors.colors.special.aurora.dark, themeColors.secondary] : [themeColors.colors.special.aurora.light[1], themeColors.colors.special.aurora.light[2], themeColors.colors.special.aurora.light[3]]}
-          blend={isDarkMode ? 0.3 : 0.25}
-          amplitude={isDarkMode ? 0.8 : 0.6}
-          speed={0.3}
-        />
-      </div>
-      
-      <div className="container mx-auto px-6 max-w-4xl relative z-10">
-        {/* Back Button */}
-        <BackButton 
-          to="/" 
-          scrollToId="" 
-          label="Back to Home" 
-          ariaLabel="Navigate back to homepage" 
-        />
+    <main aria-labelledby="contact-heading" className="dm-section" style={{ minHeight: '80vh' }}>
+      <div className="dm-wrap grid gap-16 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <h1 id="contact-heading" className="dm-display" style={{ fontSize: 'clamp(3.2rem, 7vw, 6rem)', marginBottom: 28 }}>
+            Let’s talk about your team.
+          </h1>
+          <div className="dm-lede space-y-5">
+            <p>
+              I’m looking for a full-time role in healthcare technology or government, in security engineering, AI
+              engineering, or XR and simulation.
+            </p>
+            <p>I’m available to start right away and ready to relocate anywhere in the US.</p>
+          </div>
 
-        {/* Contact Header */}
-        <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4" style={{ color: isDarkMode ? themeColors.colors.pink[300] : themeColors.colors.pink[600] }}>Let's Connect!</h1>
-          <p className="text-lg" style={{ color: themeColors.text.secondary }}>
-          </p>
-        </header>
-
-        {/* Contact Cards */}
-        <section className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto" aria-label="Contact methods">
-          
-          {/* Email Card */}
-          <article className="rounded-lg shadow-lg p-6 text-center hover:scale-105 transition-transform duration-300" style={{ backgroundColor: themeColors.card.background }} aria-labelledby="email-heading">
-            <div className="flex justify-center mb-4">
-              <Mail className="h-12 w-12" style={{ color: themeColors.colors.pink[500] }} aria-hidden="true" />
+          {!open && status !== 'sent' && (
+            <div style={{ marginTop: 40 }}>
+              {FORMSPREE_ID ? (
+                <button className="dm-btn dm-btn--act" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="contact-form">
+                  Email me
+                </button>
+              ) : (
+                <a className="dm-btn dm-btn--act" href={`mailto:${socialLinks.email}?subject=${encodeURIComponent('Role at your team')}`}>
+                  Email me
+                </a>
+              )}
             </div>
-            <h3 id="email-heading" className="text-xl font-semibold mb-2" style={{ color: themeColors.text.primary }}>Email</h3>
-            <a 
-              href={`mailto:${socialLinks.email}`}
-              aria-label={`Send email to ${socialLinks.email}`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors hover:opacity-80"
-              style={{
-                backgroundColor: themeColors.interactive.primary,
-                color: themeColors.text.pink
-              }}
-            >
-              Send Email
-            </a>
-            <p className="text-xs mt-3" style={{ color: themeColors.text.tertiary }}>{socialLinks.display.email}</p>
-          </article>
+          )}
+        </div>
 
-          {/* GitHub Card */}
-          <article className="rounded-lg shadow-lg p-6 text-center hover:scale-105 transition-transform duration-300" style={{ backgroundColor: themeColors.card.background }} aria-labelledby="github-heading">
-            <div className="flex justify-center mb-4">
-              <Github className="h-12 w-12" style={{ color: themeColors.colors.pink[500] }} aria-hidden="true" />
+        <div>
+          {status === 'sent' ? (
+            <div role="status" className="dm-card">
+              <p className="dm-h3">Message sent</p>
+              <p>Thanks for reaching out. I’ll reply to the email you gave within two business days.</p>
             </div>
-            <h3 id="github-heading" className="text-xl font-semibold mb-2" style={{ color: themeColors.text.primary }}>GitHub</h3>
-            <a 
-              href={socialLinks.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View GitHub profile at ${socialLinks.display.github} (opens in new tab)`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors hover:opacity-80"
-              style={{
-                backgroundColor: themeColors.interactive.primary,
-                color: themeColors.text.pink
-              }}
-            >
-              View Profile
-            </a>
-            <p className="text-xs mt-3" style={{ color: themeColors.text.tertiary }}>{socialLinks.display.github}</p>
-          </article>
-
-          {/* LinkedIn Card */}
-          <article className="rounded-lg shadow-lg p-6 text-center hover:scale-105 transition-transform duration-300" style={{ backgroundColor: themeColors.card.background }} aria-labelledby="linkedin-heading">
-            <div className="flex justify-center mb-4">
-              <Linkedin className="h-12 w-12" style={{ color: themeColors.colors.pink[500] }} aria-hidden="true" />
-            </div>
-            <h3 id="linkedin-heading" className="text-xl font-semibold mb-2" style={{ color: themeColors.text.primary }}>LinkedIn</h3>
-            <a 
-              href={socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Connect on LinkedIn at ${socialLinks.display.linkedin} (opens in new tab)`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors hover:opacity-80"
-              style={{
-                backgroundColor: themeColors.interactive.primary,
-                color: themeColors.text.pink
-              }}
-            >
-              Connect
-            </a>
-            <p className="text-xs mt-3" style={{ color: themeColors.text.tertiary }}>{socialLinks.display.linkedin}</p>
-          </article>
-
-        </section>
+          ) : (
+            open && (
+              <form id="contact-form" onSubmit={onSubmit} className="dm-card" style={{ gap: 20 }}>
+                <div className="dm-field">
+                  <label htmlFor="name">Your name</label>
+                  <input ref={nameRef} id="name" name="name" autoComplete="name" required />
+                </div>
+                <div className="dm-field">
+                  <label htmlFor="email">Your work email</label>
+                  <input id="email" name="email" type="email" autoComplete="email" required />
+                </div>
+                <div className="dm-field">
+                  <label htmlFor="message">The role or project</label>
+                  <textarea id="message" name="message" rows={6} required />
+                </div>
+                {status === 'error' && (
+                  <p role="alert" style={{ color: 'var(--flamingo-ink)' }}>
+                    The message didn’t go through. Check your connection and send it again, or write to {socialLinks.email}.
+                  </p>
+                )}
+                <div>
+                  <button type="submit" className="dm-btn dm-btn--act" disabled={status === 'sending'}>
+                    {status === 'sending' ? 'Sending…' : 'Send message'}
+                  </button>
+                </div>
+              </form>
+            )
+          )}
+        </div>
       </div>
     </main>
   );

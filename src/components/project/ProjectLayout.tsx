@@ -1,6 +1,4 @@
 import React from 'react';
-import { useDarkMode } from '../../contexts/DarkModeContext';
-import { useThemeColors } from '../../hooks/useThemeColors';
 import BackButton from '../BackButton';
 
 interface ProjectLayoutProps {
@@ -8,8 +6,6 @@ interface ProjectLayoutProps {
 }
 
 const ProjectLayout: React.FC<ProjectLayoutProps> = ({ children }) => {
-  const { isDarkMode } = useDarkMode();
-  const themeColors = useThemeColors();
 
   // Scroll to top when component mounts
   React.useEffect(() => {
@@ -19,10 +15,10 @@ const ProjectLayout: React.FC<ProjectLayoutProps> = ({ children }) => {
   return (
     <main 
       aria-label="Project details" 
-      className="min-h-screen py-20 transition-colors duration-300" 
-      style={{ backgroundColor: isDarkMode ? themeColors.colors.dark[950] : themeColors.colors.pink[50] }}
+      className="min-h-screen"
+      style={{ padding: '48px 0 112px' }}
     >
-      <div className="container mx-auto px-6 max-w-4xl">
+      <div className="dm-wrap" style={{ maxWidth: 1000 }}>
         <BackButton />
         {children}
       </div>

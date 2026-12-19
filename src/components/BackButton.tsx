@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { useThemeColors } from '../hooks/useThemeColors';
 
 interface BackButtonProps {
   to?: string;
@@ -13,10 +12,9 @@ interface BackButtonProps {
 const BackButton: React.FC<BackButtonProps> = ({ 
   to = '/', 
   scrollToId = 'projects',
-  label = 'Back to Projects',
+  label = 'Back to all work',
   ariaLabel = 'Navigate back to projects section'
 }) => {
-  const themeColors = useThemeColors();
   const navigate = useNavigate();
 
   const handleClick = () => {
@@ -27,7 +25,7 @@ const BackButton: React.FC<BackButtonProps> = ({
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 100);
+      }, 400);
     }
   };
 
@@ -36,7 +34,7 @@ const BackButton: React.FC<BackButtonProps> = ({
       onClick={handleClick}
       aria-label={ariaLabel}
       className="inline-flex items-center gap-2 hover:opacity-80 mb-8 transition-colors bg-transparent border-none cursor-pointer" 
-      style={{ color: themeColors.text.pink }}
+      style={{ color: 'var(--aqua-ink)', fontWeight: 600 }}
     >
       <ArrowLeft className="h-5 w-5" aria-hidden="true" />
       <span>{label}</span>

@@ -508,16 +508,6 @@ body {
 }
 
 /* Ensure project cards are above stars */
-#projects .grid > * {
-  position: relative;
-  z-index: 20;
-  background: white;
-}
-
-.dark #projects .grid > * {
-  background: rgb(31, 41, 55);
-}
-
 .scroll-down-btn {
   background: linear-gradient(135deg, var(--dusty-pink) 0%, var(--dusty-pink-darker) 100%);
   color: var(--white);

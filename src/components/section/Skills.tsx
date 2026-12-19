@@ -68,7 +68,7 @@ const Skills = () => {
         }}
       />
       <div className="container mx-auto px-6 relative" style={{ zIndex: 2 }}>
-        <h2 className="text-4xl font-bold text-center mb-12" style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.pink[500] }}>Skills</h2>
+        <div className="dm-wrap" style={{ padding: 0 }}><h2 className="dm-h2" style={{ marginBottom: 48 }}>Toolkit</h2></div>
         <div
           ref={domeContainerRef}
           className="relative w-full"

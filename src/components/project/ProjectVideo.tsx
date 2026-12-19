@@ -13,9 +13,9 @@ interface ProjectVideoProps {
  */
 const ProjectVideo: React.FC<ProjectVideoProps> = ({ src, label, className = '' }) => {
   return (
-    <div className={`my-8 overflow-hidden rounded-3xl shadow-xl ${className}`}>
+    <div className={`dm-media my-8 ${className}`} style={{ boxShadow: 'var(--shadow-card)' }}>
       <video
-        className="block w-full h-auto"
+        className="block w-full h-full"
         src={src}
         aria-label={label}
         autoPlay

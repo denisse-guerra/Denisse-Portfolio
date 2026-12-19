@@ -17,9 +17,9 @@ export const colors = {
     50: '#FFF5F7',        // Light pink background
     100: '#FAE8ED',       // Lavender blush
     200: '#FDD5DF',       // Mimi pink
-    300: '#EABEC3',       // Main dusty pink
-    400: '#D9A5AC',       // Darker dusty pink
-    500: '#C88B95',       // Even darker dusty pink
+    300: '#F48AB6',       // Dark Miami accent text (light)
+    400: '#F2589A',       // Dark Miami accent text
+    500: '#F2589A',       // Dark Miami accent text
     600: '#B8727C',       // Strong dusty pink
     700: '#A6707B',       // Navigation text
     800: '#8B5A65',       // Main text pink (WCAG AA)
@@ -27,18 +27,19 @@ export const colors = {
   },
 
   // Dark theme colors
+  // Plum-tinted neutrals (Dark Miami)
   dark: {
-    50: '#F8FAFC',        // Almost white
-    100: '#F1F5F9',       // Very light gray
-    200: '#E2E8F0',       // Light gray
-    300: '#CBD5E1',       // Medium light gray
-    400: '#94A3B8',       // Medium gray
-    500: '#64748B',       // Neutral gray
-    600: '#475569',       // Medium dark gray
-    700: '#334155',       // Dark gray
-    800: '#1E293B',       // Very dark gray
-    900: '#0F172A',       // Almost black
-    950: '#020617',       // Darkest
+    50: '#FDF6F9',
+    100: '#FBEFF4',
+    200: '#E6CBD8',
+    300: '#D3B1C3',
+    400: '#C19BB0',
+    500: '#9A6F89',
+    600: '#6B3561',
+    700: '#552349',
+    800: '#46193C',
+    900: '#35122D',
+    950: '#250A1F',
   },
 
   // Semantic colors
@@ -59,18 +60,17 @@ export const colors = {
       },
     },
     dark: {
-      primary: '#0F172A',
-      secondary: '#1E293B',
-      gradient: '#0A0F1B',
-      gradientEnd: '#0A0F1B', // Consistent dark background for seamless transitions
-      overlay: 'rgba(0, 0, 0, 0.7)',
-      // Dark mode sections maintain consistent dark background
+      primary: '#35122D',
+      secondary: '#46193C',
+      gradient: '#35122D',
+      gradientEnd: '#35122D',
+      overlay: 'rgba(37, 10, 31, 0.8)',
       sections: {
-        about: '#0A0F1B',
-        skills: '#0A0F1B',
-        projects: '#0A0F1B',
-        experience: '#0A0F1B',
-        certifications: '#0A0F1B',
+        about: '#35122D',
+        skills: '#35122D',
+        projects: '#35122D',
+        experience: '#35122D',
+        certifications: '#250A1F',
       },
     },
   },
@@ -85,11 +85,11 @@ export const colors = {
       pink: '#BE185D',        // rgb(190, 24, 93)
     },
     dark: {
-      primary: '#FFFFFF',
-      secondary: '#FDD5DF',
-      tertiary: '#EABEC3',
-      accent: '#D9A5AC',
-      pink: '#EABEC3',
+      primary: '#FBEFF4',
+      secondary: '#E6CBD8',
+      tertiary: '#C19BB0',
+      accent: '#F2589A',
+      pink: '#F2589A',
     },
   },
 
@@ -102,10 +102,10 @@ export const colors = {
       focus: 'rgba(234, 190, 195, 0.3)',
     },
     dark: {
-      primary: 'rgba(234, 190, 195, 0.1)',
-      hover: 'rgba(234, 190, 195, 0.2)',
-      active: '#EABEC3',
-      focus: 'rgba(234, 190, 195, 0.3)',
+      primary: 'rgba(255, 111, 168, 0.12)',
+      hover: 'rgba(255, 111, 168, 0.2)',
+      active: '#FF6FA8',
+      focus: 'rgba(116, 227, 212, 0.35)',
     },
   },
 
@@ -185,9 +185,9 @@ export const colors = {
       shadow: 'rgba(0, 0, 0, 0.1)',
     },
     dark: {
-      background: '#1F2937',
-      border: 'rgba(55, 65, 81, 0.3)',
-      shadow: 'rgba(0, 0, 0, 0.3)',
+      background: '#46193C',
+      border: 'rgba(107, 53, 97, 0.6)',
+      shadow: 'rgba(10, 0, 8, 0.6)',
     },
   },
 

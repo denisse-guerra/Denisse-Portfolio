@@ -87,12 +87,12 @@ const Certifications = () => {
   ];
 
   return (
-    <section id="certifications" className="py-8 relative" style={{
+    <section id="certifications" className="dm-section relative" style={{
       background: themeColors.background.sections?.certifications || themeColors.background.gradient,
       transition: 'background 0.3s ease-in-out'
     }}>
       <div className="container mx-auto px-6 relative" style={{ zIndex: 2 }}>
-        <h2 className="text-4xl font-bold text-center mb-6" style={{ color: isDarkMode ? themeColors.colors.white : themeColors.colors.pink[500] }}>Certifications & Credentials</h2>
+        <div className="dm-wrap" style={{ padding: 0 }}><h2 className="dm-h2" style={{ marginBottom: 32 }}>Credentials</h2></div>
 
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap justify-center gap-8">

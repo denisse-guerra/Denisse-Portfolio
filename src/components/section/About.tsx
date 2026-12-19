@@ -33,13 +33,13 @@ const About = () => {
           to a former Fortune 500 CEO.
         </p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4" style={{ marginTop: 36 }}>
-          <Link to="/contact" className="dm-btn dm-btn--act">Email me</Link>
+          <Link to="/contact" className="dm-btn dm-btn--act">Contact</Link>
           <a href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noopener noreferrer" className="dm-link-explore">
             View my resume (PDF)
           </a>
         </div>
         <p className="dm-meta" style={{ marginTop: 28 }}>
-          Bilingual in English and Spanish. Open to full-time roles and relocation anywhere in the US.
+          Bilingual in English and Spanish. Open to full-time roles, remote or relocating anywhere in the US.
         </p>
       </div>
     </section>

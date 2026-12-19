@@ -8,7 +8,7 @@ const StepInside = () => {
 
   return (
     <section id="step-inside" className="dm-section" aria-labelledby="step-heading">
-      <div className="dm-wrap grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div className="dm-wrap">
         <div>
           <h2 id="step-heading" className="dm-h2" style={{ marginBottom: 20 }}>Step inside</h2>
           <p className="dm-lede">

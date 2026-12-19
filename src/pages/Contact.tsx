@@ -46,7 +46,7 @@ const Contact = () => {
               I’m looking for a full-time role in healthcare technology or government, in security engineering, AI
               engineering, or XR and simulation.
             </p>
-            <p>I’m available to start right away and ready to relocate anywhere in the US.</p>
+            <p>I’m available starting January 2027, and open to remote roles or relocating anywhere in the US.</p>
           </div>
 
           {!open && status !== 'sent' && (

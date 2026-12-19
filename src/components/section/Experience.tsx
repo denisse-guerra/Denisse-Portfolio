@@ -81,7 +81,11 @@ const Experience = () => {
   return (
     <section id="experience" className="dm-section" aria-labelledby="exp-heading">
       <div className="dm-wrap">
-        <h2 id="exp-heading" className="dm-h2" style={{ marginBottom: 48 }}>Experience</h2>
+        <h2 id="exp-heading" className="dm-h2" style={{ marginBottom: 16 }}>Experience</h2>
+        <p className="dm-lede" style={{ marginBottom: 40 }}>
+          The day-to-day details are in my{' '}
+          <a href={`${import.meta.env.BASE_URL}resume.pdf`} target="_blank" rel="noopener noreferrer" className="dm-link-explore">resume (PDF)</a>.
+        </p>
         <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {experiences.map((exp) => (
             <li key={exp.title + exp.period} className="dm-timeline-item">
@@ -92,12 +96,7 @@ const Experience = () => {
               <div style={{ maxWidth: '72ch' }}>
                 <h3 className="dm-h3">{exp.title}</h3>
                 <p style={{ color: 'var(--ink-mute)', fontWeight: 600, margin: '4px 0 14px' }}>{exp.company}</p>
-                <p style={{ color: 'var(--ink)', fontSize: '1.1rem', fontWeight: 600, marginBottom: 14 }}>{exp.summary}</p>
-                <ul className="space-y-2" style={{ paddingLeft: 18, listStyle: 'disc' }}>
-                  {exp.description.map((item) => (
-                    <li key={item} style={{ fontSize: '0.95rem' }}>{item}</li>
-                  ))}
-                </ul>
+                <p style={{ color: 'var(--ink-soft)', fontSize: '1.1rem' }}>{exp.summary}</p>
               </div>
             </li>
           ))}

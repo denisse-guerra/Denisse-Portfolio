@@ -11,7 +11,7 @@ const Footer = () => {
         ) : (
           <div>
             <p className="dm-display" style={{ fontSize: '2.4rem', marginBottom: 12 }}>Hiring for healthcare or government work?</p>
-            <Link to="/contact" className="dm-link-act" style={{ fontSize: '1.1rem' }}>Email me</Link>
+            <Link to="/contact" className="dm-link-act" style={{ fontSize: '1.1rem' }}>Contact</Link>
           </div>
         )}
         <p className="dm-meta">© {new Date().getFullYear()} Denisse Guerra</p>

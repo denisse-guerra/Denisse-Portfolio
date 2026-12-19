@@ -92,7 +92,7 @@ const Certifications = () => {
       transition: 'background 0.3s ease-in-out'
     }}>
       <div className="container mx-auto px-6 relative" style={{ zIndex: 2 }}>
-        <div className="dm-wrap" style={{ padding: 0 }}><h2 className="dm-h2" style={{ marginBottom: 32 }}>Credentials</h2></div>
+        <div className="dm-wrap" style={{ padding: 0, maxWidth: 1132 }}><h2 className="dm-h2" style={{ marginBottom: 32 }}>Credentials</h2></div>
 
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap justify-center gap-8">

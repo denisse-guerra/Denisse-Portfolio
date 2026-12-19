@@ -3,10 +3,9 @@ import { Menu, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const sections = [
-  { id: 'projects', label: 'Work' },
-  { id: 'how-i-work', label: 'How I work' },
+  { id: 'projects', label: 'Her Work' },
+  { id: 'step-inside', label: 'Who is She' },
   { id: 'experience', label: 'Experience' },
-  { id: 'teaching', label: 'Teaching' },
 ];
 
 const scrollToId = (id: string) => {

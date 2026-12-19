@@ -34,7 +34,7 @@ const BackButton: React.FC<BackButtonProps> = ({
       onClick={handleClick}
       aria-label={ariaLabel}
       className="inline-flex items-center gap-2 hover:opacity-80 mb-8 transition-colors bg-transparent border-none cursor-pointer" 
-      style={{ color: 'var(--aqua-ink)', fontWeight: 600 }}
+      style={{ color: 'var(--ink)', fontWeight: 600, textDecoration: 'underline', textDecorationColor: 'var(--aqua)', textDecorationThickness: 3, textUnderlineOffset: 6 }}
     >
       <ArrowLeft className="h-5 w-5" aria-hidden="true" />
       <span>{label}</span>

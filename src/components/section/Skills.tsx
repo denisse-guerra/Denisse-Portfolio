@@ -52,7 +52,7 @@ const Skills = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="skills" className="min-h-screen py-20 relative" style={{
+    <section ref={sectionRef} id="skills" className="dm-section relative" style={{
       background: themeColors.background.sections?.skills || themeColors.background.gradient,
       transition: 'background 0.3s ease-in-out'
     }}>
@@ -68,7 +68,7 @@ const Skills = () => {
         }}
       />
       <div className="container mx-auto px-6 relative" style={{ zIndex: 2 }}>
-        <div className="dm-wrap" style={{ padding: 0 }}><h2 className="dm-h2" style={{ marginBottom: 48 }}>Toolkit</h2></div>
+        <div className="dm-wrap" style={{ padding: 0, maxWidth: 1132 }}><h2 className="dm-h2" style={{ marginBottom: 24 }}>Toolkit</h2></div>
         <div
           ref={domeContainerRef}
           className="relative w-full"

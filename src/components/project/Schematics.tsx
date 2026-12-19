@@ -8,7 +8,7 @@ const C = {
   ink: '#FBEFF4',
   soft: '#C19BB0',
   hot: '#FF6FA8',
-  aqua: '#74E3D4',
+  aqua: '#B65A9F',
 };
 
 const font = "'Figtree Variable', system-ui, sans-serif";

@@ -34,9 +34,9 @@ function HomePage() {
         <Projects />
         <HowIWork />
         <StepInside />
+        <Skills />
         <Experience />
         <TeachingVoice />
-        <Skills />
         <Certifications />
       </Suspense>
     </>

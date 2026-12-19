@@ -22,14 +22,14 @@ const Projects = () => {
   return (
     <section id="projects" className="dm-section" aria-labelledby="work-heading">
       <div className="dm-wrap">
-        <h2 id="work-heading" className="dm-h2" style={{ marginBottom: 16 }}>Selected work</h2>
-        <p className="dm-lede" style={{ marginBottom: 48 }}>
+        <h2 id="work-heading" className="dm-h2" style={{ marginBottom: 12 }}>Featured work</h2>
+        <p className="dm-lede" style={{ marginBottom: 32 }}>
           Three projects for teams handling health data and government systems.
         </p>
 
-        <div className="grid gap-6">
+        <div className="grid gap-5" style={{ maxWidth: 960 }}>
           <ProjectCard project={lead} feature />
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {rest.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}

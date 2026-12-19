@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import { DarkModeProvider } from './contexts/DarkModeContext'
 import FaviconSwitcher from './components/FaviconSwitcher'
 import Navigation from './components/section/Navigation'
+import { BubbleBackground } from '@/components/ui/components-backgrounds-bubble'
 import About from './components/section/About'
 import './App.css'
 import './styles/theme.css'
@@ -29,7 +30,14 @@ const Footer = lazy(() => import('./components/Footer'))
 function HomePage() {
   return (
     <>
+      <BubbleBackground
+        interactive
+        trackWindow
+        aria-hidden="true"
+        className="dm-bubbles"
+      />
       <About />
+      <div className="dm-veil">
       <Suspense fallback={<div className="h-screen" />}>
         <Projects />
         <HowIWork />
@@ -39,6 +47,7 @@ function HomePage() {
         <TeachingVoice />
         <Certifications />
       </Suspense>
+      </div>
     </>
   )
 }

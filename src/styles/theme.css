@@ -450,3 +450,39 @@ body {
   padding: 10px 18px;
   font-size: 0.95rem;
 }
+
+/* ---------- Bubble backdrop (homepage) ----------
+   One fixed, colorful layer behind the whole page. The hero shows it at full
+   strength; everything after the hero sits on a translucent plum veil so the
+   color keeps moving underneath while body text stays readable. */
+.dm-bubbles {
+  position: fixed !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.app:has(.dm-bubbles),
+.app:has(.dm-bubbles) .main-content {
+  background: transparent !important;
+}
+.app:has(.dm-bubbles) .main-content > * {
+  position: relative;
+  z-index: 1;
+}
+.app:has(.dm-bubbles) .dm-hero {
+  background: transparent;
+}
+.dm-veil {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(53, 18, 45, 0) 0, rgba(53, 18, 45, 0.5) 220px);
+}
+.dm-veil section {
+  background: transparent !important;
+}
+.dm-veil section > .absolute.pointer-events-none {
+  display: none;
+}
+.dm-veil .dm-band {
+  background: rgba(37, 10, 31, 0.45) !important;
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RotatingHeadline } from '@/components/ui/rotating-headline';
 
 const About = () => {
   const fullAsciiArt = `⠀⠀⠀⠀⠀⠀⠀⢀⣠⣶⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -24,9 +25,11 @@ const About = () => {
       <pre className="dm-hero-ascii" aria-hidden="true">{fullAsciiArt}</pre>
       <div className="dm-wrap" style={{ position: 'relative' }}>
         <p className="dm-hero-niche">Security, AI and XR for healthcare and government</p>
-        <h1 id="hero-heading" className="dm-display dm-hero-headline">
-          I build sensitive technology people can trust.
-        </h1>
+        <RotatingHeadline
+          className="dm-display dm-hero-headline"
+          lead="I build sensitive technology"
+          endings={['people can trust.', 'that protects patients.', 'for the public good.']}
+        />
         <p className="dm-lede">
           Product-oriented engineer across AI, security and spatial computing. I've protected health data, turned
           Biosphere 2 into a digital twin, taught teams from diverse backgrounds who'd inherit my work, and pitched it

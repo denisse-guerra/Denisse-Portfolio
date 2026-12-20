@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { ScrambleText } from '@/components/ui/scramble-text';
 
 const sections = [
   { id: 'projects', label: 'Her Work' },
@@ -57,7 +58,7 @@ const Navigation = () => {
           }}
           aria-label="Denisse Guerra, go to the top of the homepage"
         >
-          Denisse Guerra
+          <ScrambleText text="Denisse Guerra" />
         </button>
         <button className="dm-nav-toggle" onClick={() => setIsOpen((o) => !o)} aria-expanded={isOpen} aria-controls="dm-nav-links" aria-label="Menu">
           {isOpen ? <X size={26} /> : <Menu size={26} />}
@@ -69,7 +70,7 @@ const Navigation = () => {
             </button>
           ))}
           <button
-            className={`dm-nav-link${location.pathname === '/contact' ? ' is-active' : ''}`}
+            className={`dm-btn dm-btn--act dm-nav-cta${location.pathname === '/contact' ? ' is-active' : ''}`}
             onClick={() => {
               setIsOpen(false);
               navigate('/contact');

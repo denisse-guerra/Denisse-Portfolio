@@ -336,14 +336,15 @@ body {
 
 /* ---------- Hero ---------- */
 .dm-hero {
-  padding: 96px 0 112px;
+  padding: 64px 0 112px;
   position: relative;
   overflow: hidden;
 }
 .dm-hero-headline {
-  font-size: clamp(3.6rem, 10.5vw, 9.5rem);
-  max-width: 12ch;
-  margin: 18px 0 32px;
+  /* sized by width and height so the whole headline sits above the fold */
+  font-size: clamp(2.9rem, min(8vw, 10.5vh), 7.5rem);
+  max-width: 13em;
+  margin: 18px 0 28px;
 }
 .dm-hero-niche {
   display: inline-block;
@@ -485,4 +486,57 @@ body {
 }
 .dm-veil .dm-band {
   background: rgba(37, 10, 31, 0.45) !important;
+}
+
+/* ---------- Rotating headline + scramble logo ---------- */
+.dm-rotating-lead {
+  display: inline;
+}
+.dm-rotating-slot {
+  display: grid;
+  margin-top: 0.06em;
+}
+.dm-rotating-ghost,
+.dm-rotating-live {
+  grid-area: 1 / 1;
+}
+.dm-rotating-ghost {
+  visibility: hidden;
+}
+.dm-rotating-live {
+  /* colorful ending: Miami sunset gradient, light enough to read on plum */
+  background: linear-gradient(90deg, #ff9ac4 0%, #ffb38a 55%, #7fe6dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(37, 10, 31, 0.6));
+}
+.dm-rotating-cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+  background: #ff9ac4;
+  animation: dm-blink 1s steps(1) infinite;
+}
+@keyframes dm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.dm-scramble-glyph {
+  color: #ff9ac4;
+}
+.dm-nav-cta {
+  padding: 9px 20px;
+  font-size: 0.95rem;
+}
+.dm-nav-cta.is-active {
+  background: var(--cta-hover);
+}
+@media (max-width: 820px) {
+  .dm-nav-links.is-open .dm-nav-cta {
+    margin-top: 8px;
+  }
 }

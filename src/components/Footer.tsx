@@ -1,20 +1,30 @@
+import { ArrowUp } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Footer = () => {
   const { pathname } = useLocation();
   const onContact = pathname === '/contact';
+  const toTop = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  };
   return (
-    <footer className="dm-band" style={{ padding: '56px 0' }}>
-      <div className="dm-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <footer className="dm-footer">
+      <div className="dm-footer-card">
         {onContact ? (
           <span />
         ) : (
           <div>
-            <p className="dm-display" style={{ fontSize: '2.4rem', marginBottom: 12 }}>Hiring for healthcare or government work?</p>
-            <Link to="/contact" className="dm-link-act" style={{ fontSize: '1.1rem' }}>Contact</Link>
+            <p className="dm-display dm-footer-line">Interested in Denisse’s work?</p>
+            <Link to="/contact" className="dm-link-act">Contact</Link>
           </div>
         )}
-        <p className="dm-meta">© {new Date().getFullYear()} Denisse Guerra</p>
+        <div className="dm-footer-end">
+          <button type="button" className="dm-to-top" onClick={toTop} aria-label="Back to the top of the page">
+            <ArrowUp size={22} aria-hidden="true" />
+          </button>
+          <p className="dm-meta">© {new Date().getFullYear()} Denisse Guerra</p>
+        </div>
       </div>
     </footer>
   );

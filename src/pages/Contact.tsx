@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { socialLinks } from '../config/socialLinks';
+import { RECAPTCHA_SITE_KEY, getRecaptchaToken, loadRecaptcha } from '../lib/recaptcha';
 
 // Messages go through Formspree (form xljnwvea, delivers to Denisse's inbox). VITE_FORMSPREE_ID can override it.
 const FORMSPREE_ID = (import.meta.env.VITE_FORMSPREE_ID as string | undefined) || 'xljnwvea';
@@ -16,17 +17,25 @@ const Contact = () => {
   }, []);
 
   useEffect(() => {
-    if (open) nameRef.current?.focus();
+    if (!open) return;
+    nameRef.current?.focus();
+    // fetch Google's script only once the form is open
+    loadRecaptcha()?.catch(() => undefined);
   }, [open]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus('sending');
     try {
+      const data = new FormData(form);
+      const token = await getRecaptchaToken();
+      // Formspree looks for this exact field name
+      if (token) data.set('g-recaptcha-response', token);
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(e.currentTarget),
+        body: data,
       });
       setStatus(res.ok ? 'sent' : 'error');
     } catch {
@@ -95,6 +104,15 @@ const Contact = () => {
                     {status === 'sending' ? 'Sending…' : 'Send message'}
                   </button>
                 </div>
+                {RECAPTCHA_SITE_KEY && (
+                  <p className="dm-meta" style={{ fontSize: '0.8rem' }}>
+                    This form is protected by reCAPTCHA. Google’s{' '}
+                    <a className="dm-link-explore" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>{' '}
+                    and{' '}
+                    <a className="dm-link-explore" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>{' '}
+                    apply.
+                  </p>
+                )}
               </form>
             )
           )}

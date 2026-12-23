@@ -540,3 +540,13 @@ body {
     margin-top: 8px;
   }
 }
+
+/* The fixed bubble backdrop (z-index 0) painted over the static footer. */
+footer.dm-band {
+  position: relative;
+  z-index: 1;
+}
+/* reCAPTCHA v3: the badge is replaced by the disclosure line under the form */
+.grecaptcha-badge {
+  visibility: hidden;
+}

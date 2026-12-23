@@ -27,8 +27,8 @@ const About = () => {
         <p className="dm-hero-niche">Security, AI and XR for healthcare and government</p>
         <RotatingHeadline
           className="dm-display dm-hero-headline"
-          lead="I build sensitive technology"
-          endings={['people can trust.', 'that protects patients.', 'for the public good.']}
+          lead="I build tech solutions that"
+          endings={['redefine accessibility.', 'still protect privacy.', 'serve real people.']}
         />
         <p className="dm-lede">
           Product-oriented engineer across AI, security and spatial computing. I've protected health data, turned

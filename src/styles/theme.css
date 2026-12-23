@@ -542,42 +542,42 @@ body {
 }
 
 /* The fixed bubble backdrop (z-index 0) painted over the static footer. */
-/* Footer: a narrow card centered over the page, above the bubble backdrop */
+/* Footer: a slim full-width band above the bubble backdrop */
 .dm-footer {
   position: relative;
   z-index: 1;
-  padding: 8px 24px 40px;
-  background: rgba(53, 18, 45, 0.5);
+  background: var(--plum-deep);
+  border-top: 1px solid var(--plum-line);
 }
 .dm-footer-card {
-  max-width: 760px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 28px 32px;
-  border-radius: 20px;
-  background: var(--plum-deep);
-  border: 1px solid var(--plum-line);
-  box-shadow: 0 10px 28px rgba(20, 4, 16, 0.45);
+  padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
+.dm-footer-lead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
 .dm-footer-line {
-  font-size: 1.9rem;
-  margin-bottom: 6px;
+  font-size: 1.5rem;
 }
 .dm-footer-end {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  align-items: center;
+  gap: 20px;
 }
 .dm-to-top {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: 0;
   padding: 0;
@@ -597,18 +597,19 @@ body {
 }
 @media (max-width: 560px) {
   .dm-footer-card {
-    flex-direction: column;
     align-items: flex-start;
-    padding: 24px;
+    padding: 16px 20px;
   }
   .dm-footer-end {
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 10px;
   }
 }
 /* reCAPTCHA v3: the badge is replaced by the disclosure line under the form */
 .grecaptcha-badge {
   visibility: hidden;
+}
+.dm-footer-end .dm-meta {
+  white-space: nowrap;
 }

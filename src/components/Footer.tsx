@@ -14,16 +14,16 @@ const Footer = () => {
         {onContact ? (
           <span />
         ) : (
-          <div>
+          <div className="dm-footer-lead">
             <p className="dm-display dm-footer-line">Interested in Denisse’s work?</p>
             <Link to="/contact" className="dm-link-act">Contact</Link>
           </div>
         )}
         <div className="dm-footer-end">
+          <p className="dm-meta">© {new Date().getFullYear()} Denisse Guerra</p>
           <button type="button" className="dm-to-top" onClick={toTop} aria-label="Back to the top of the page">
             <ArrowUp size={22} aria-hidden="true" />
           </button>
-          <p className="dm-meta">© {new Date().getFullYear()} Denisse Guerra</p>
         </div>
       </div>
     </footer>
